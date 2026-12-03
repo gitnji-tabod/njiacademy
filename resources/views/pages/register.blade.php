@@ -1,17 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create account | NJI Academy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: Inter, sans-serif; }
-    </style>
-</head>
-<body class="min-h-screen bg-slate-50">
-    <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
+@extends('layouts.app')
+
+@section('title', 'Create account | NJI Academy')
+@section('body-class', 'min-h-screen bg-slate-50')
+
+@section('content')
+<main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
         <a href="{{ route('home') }}" class="text-xl font-extrabold text-[#063B28]">NJI ACADEMY</a>
 
         <div class="mt-10">
@@ -67,5 +60,4 @@
             <a href="{{ route('login') }}" class="font-semibold text-[#087A3D] hover:underline">Log in</a>
         </p>
     </main>
-</body>
-</html>
+@endsection

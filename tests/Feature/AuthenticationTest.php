@@ -19,6 +19,16 @@ class AuthenticationTest extends TestCase
             ->assertSee(route('register'), false);
     }
 
+    public function test_home_page_displays_the_academy_logo_and_founder_placeholder(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee(asset('images/nji-academy-logo.svg'), false)
+            ->assertSee('id="founder"', false)
+            ->assertSee('images/WhatsApp%20Image%202026-12-01%20at%2010.30.29%20AM.jpeg', false)
+            ->assertSee('Founder story coming soon.');
+    }
+
     public function test_authenticated_home_page_shows_logout_action(): void
     {
         $this->actingAs(User::factory()->create())
@@ -46,6 +56,20 @@ class AuthenticationTest extends TestCase
             ->assertRedirect(route('home'));
 
         $this->get(route('register'))->assertRedirect(route('home'));
+    }
+
+    public function test_dashboard_views_use_the_shared_dashboard_layout(): void
+    {
+        foreach ([
+            'admin' => 'Administrator Dashboard',
+            'student' => 'Student Dashboard',
+            'tutor' => 'Tutor Dashboard',
+        ] as $dashboard => $title) {
+            $this->view("pages.{$dashboard}")
+                ->assertSee($title)
+                ->assertSee(route('logout'), false)
+                ->assertSee('Sign out');
+        }
     }
 
     public function test_user_can_register_and_is_logged_in(): void

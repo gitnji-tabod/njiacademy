@@ -1,32 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | NJI Academy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: Inter, sans-serif; }
-    </style>
-</head>
+@extends('layouts.app')
 
-<body class="min-h-screen bg-slate-50">
+@section('title', 'Login | NJI Academy')
+@section('body-class', 'min-h-screen bg-slate-50')
 
+@section('content')
 <div class="grid min-h-screen lg:grid-cols-2">
 
     <!-- Left branding panel -->
     <section class="relative hidden overflow-hidden bg-[#063B28] p-12 text-white lg:flex lg:flex-col lg:justify-between">
 
         <a href="/" class="flex items-center gap-3">
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#087A3D]">
-                <i data-lucide="book-open" class="h-7 w-7"></i>
-            </div>
-            <div>
-                <h1 class="text-xl font-extrabold">NJI ACADEMY</h1>
-                <p class="text-xs tracking-widest text-green-200">LEARN · BUILD · GROW</p>
-            </div>
+            <img src="{{ asset('images/nji-academy-logo.svg') }}" alt="NJI Academy" class="h-12 w-auto rounded-lg bg-white p-1.5">
         </a>
 
         <div class="relative z-10 max-w-lg">
@@ -72,11 +56,8 @@
         <div class="w-full max-w-md">
 
             <!-- Mobile logo -->
-            <a href="/" class="mb-12 flex items-center gap-3 lg:hidden">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#087A3D] text-white">
-                    <i data-lucide="book-open"></i>
-                </div>
-                <span class="text-xl font-extrabold text-[#063B28]">NJI ACADEMY</span>
+            <a href="/" class="mb-12 flex items-center lg:hidden">
+                <img src="{{ asset('images/nji-academy-logo.svg') }}" alt="NJI Academy" class="h-12 w-auto">
             </a>
 
             <div class="mb-9">
@@ -197,7 +178,9 @@
         </div>
     </section>
 </div>
+@endsection
 
+@push('scripts')
 <script>
     lucide.createIcons();
 
@@ -216,6 +199,4 @@
         lucide.createIcons();
     });
 </script>
-
-</body>
-</html>
+@endpush

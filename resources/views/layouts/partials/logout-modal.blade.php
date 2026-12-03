@@ -1,7 +1,7 @@
 <!-- Logout button in dashboard navigation -->
 <button
     onclick="document.getElementById('logoutModal').classList.remove('hidden')"
-    class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+    class="nav-link sidebar-link w-full text-left text-red-600 transition hover:bg-red-50"
 >
     <i data-lucide="log-out" class="h-5 w-5"></i>
     Sign out

@@ -1,0 +1,11 @@
+<header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8" aria-label="Main navigation">
+    <a href="#home" class="flex items-center gap-2.5">
+      <img src="{{ asset('images/nji-academy-logo.svg') }}" alt="NJI Academy" class="h-11 w-auto">
+    </a>
+    <div class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex"><a href="#home" class="text-nji-green">Home</a><a href="#courses" class="hover:text-nji-green">Courses</a><a href="#instructors" class="hover:text-nji-green">Instructors</a><a href="#certificate" class="hover:text-nji-green">Certificates</a><a href="#about" class="hover:text-nji-green">About</a><a href="#founder" class="hover:text-nji-green">Founder</a></div>
+    <div class="hidden items-center gap-3 md:flex">@auth<span class="text-sm font-semibold text-slate-600">{{ Auth::user()->name }}</span><form action="{{ route('logout') }}" method="POST">@csrf<button class="rounded-lg px-4 py-2.5 text-sm font-bold text-nji-green hover:bg-nji-pale" type="submit">Log out</button></form>@else<a href="{{ route('login') }}" class="rounded-lg px-4 py-2.5 text-sm font-bold text-nji-green hover:bg-nji-pale">Log in</a><a href="{{ route('register') }}" class="rounded-lg bg-nji-green px-5 py-2.5 text-sm font-bold text-white hover:bg-nji-deep">Create account</a>@endauth</div>
+    <button id="menu-toggle" class="rounded-lg p-2 text-slate-700 md:hidden" type="button" aria-label="Toggle navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+  </nav>
+  <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden"><div class="grid gap-4 text-sm font-semibold"><a href="#home">Home</a><a href="#courses">Courses</a><a href="#instructors">Instructors</a><a href="#certificate">Certificates</a><a href="#about">About</a><a href="#founder">Founder</a>@auth<span class="text-slate-600">{{ Auth::user()->name }}</span><form action="{{ route('logout') }}" method="POST">@csrf<button class="text-left" type="submit">Log out</button></form>@else<a href="{{ route('login') }}">Log in</a><a href="{{ route('register') }}" class="rounded-lg bg-nji-green px-4 py-3 text-center text-white">Create account</a>@endauth</div></div>
+</header>
