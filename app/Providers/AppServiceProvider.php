@@ -33,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('super-admin-dashboard', fn (User $user): bool => $user->hasPlatformRole('super_admin'));
+        Gate::define('institutions.view', fn (User $user): bool => $user->hasPlatformPermission('institutions.view'));
+        Gate::define('institutions.review', fn (User $user): bool => $user->hasPlatformPermission('institutions.review'));
         Gate::define('manager-dashboard', fn (User $user): bool => $user->hasPlatformRole('content_manager'));
         Gate::define('academics.manage', fn (User $user): bool => $user->hasPlatformPermission('academics.manage'));
         Gate::define('courses.manage', fn (User $user): bool => $user->hasPlatformPermission('courses.manage'));

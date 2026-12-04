@@ -7,6 +7,11 @@ use App\Http\Controllers\Manager\ManagerContentController;
 use App\Http\Controllers\Manager\ManagerDashboardController;
 use App\Http\Controllers\Manager\ManagerProductController;
 use App\Http\Controllers\StudentPortalController;
+use App\Http\Controllers\SuperAdmin\InstitutionApplicationController;
+use App\Http\Controllers\SuperAdmin\SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\SuperAdminInstitutionController;
+use App\Http\Controllers\SuperAdmin\SuperAdminRoleController;
+use App\Http\Controllers\SuperAdmin\SuperAdminUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -48,6 +53,30 @@ Route::middleware('auth')->prefix('student')->name('student.')->group(function (
         ])
         ->name('screen');
 });
+
+Route::middleware(['auth', 'can:super-admin-dashboard'])
+    ->prefix('super-admin')
+    ->name('super-admin.')
+    ->group(function (): void {
+        Route::get('/', SuperAdminDashboardController::class)->name('dashboard');
+        Route::get('/users', [SuperAdminUserController::class, 'index'])->name('users.index');
+        Route::get('/users/{user}', [SuperAdminUserController::class, 'show'])->name('users.show');
+        Route::get('/roles', [SuperAdminRoleController::class, 'index'])->name('roles.index');
+
+        Route::middleware('can:institutions.view')->group(function (): void {
+            Route::get('/institutions', [SuperAdminInstitutionController::class, 'index'])->name('institutions.index');
+            Route::get('/institutions/{institution}', [SuperAdminInstitutionController::class, 'show'])->name('institutions.show');
+        });
+
+        Route::middleware('can:institutions.review')->group(function (): void {
+            Route::get('/institution-applications', [InstitutionApplicationController::class, 'index'])
+                ->name('applications.index');
+            Route::get('/institution-applications/{application}', [InstitutionApplicationController::class, 'show'])
+                ->name('applications.show');
+            Route::post('/institution-applications/{application}/approve', [InstitutionApplicationController::class, 'approve'])
+                ->name('applications.approve');
+        });
+    });
 
 Route::middleware(['auth', 'can:manager-dashboard'])
     ->prefix('manager')

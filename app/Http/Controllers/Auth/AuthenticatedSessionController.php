@@ -33,9 +33,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $destination = $request->user()->hasPlatformRole('content_manager')
-            ? route('manager.dashboard')
-            : route('student.dashboard');
+        $destination = match (true) {
+            $request->user()->hasPlatformRole('super_admin') => route('super-admin.dashboard'),
+            $request->user()->hasPlatformRole('content_manager') => route('manager.dashboard'),
+            default => route('student.dashboard'),
+        };
 
         return redirect()->intended($destination);
     }
