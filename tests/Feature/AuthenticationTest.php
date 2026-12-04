@@ -81,7 +81,7 @@ class AuthenticationTest extends TestCase
             'password_confirmation' => 'strong-password',
         ]);
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('student.dashboard'));
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
             'email' => 'learner@example.com',
@@ -115,7 +115,7 @@ class AuthenticationTest extends TestCase
         $this->post(route('login'), [
             'email' => $user->email,
             'password' => 'strong-password',
-        ])->assertRedirect(route('home'));
+        ])->assertRedirect(route('student.dashboard'));
 
         $this->assertAuthenticatedAs($user);
 

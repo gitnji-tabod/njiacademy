@@ -57,3 +57,30 @@ html {
         transform: translateY(0);
     }
 }
+
+.student-portal a:focus-visible,
+.student-portal button:focus-visible,
+.student-portal input:focus-visible,
+.student-portal select:focus-visible,
+.student-portal summary:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
+}
+
+.student-portal dialog::backdrop {
+    background: rgb(2 6 23 / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .student-portal *,
+    .student-portal *::before,
+    .student-portal *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
