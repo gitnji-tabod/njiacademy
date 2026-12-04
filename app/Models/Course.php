@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'department_id', 'owner_institution_id', 'created_by', 'code', 'slug',
-    'name', 'description', 'status', 'published_at',
+    'name', 'description', 'learning_objectives', 'credit_value', 'status', 'published_at',
 ])]
 class Course extends Model
 {

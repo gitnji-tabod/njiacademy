@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
         element.style.display = hidden ? 'none' : '';
     };
 
-    const sidebar = document.getElementById('student-sidebar');
-    const overlay = document.getElementById('student-sidebar-overlay');
+    const sidebar = document.querySelector('#student-sidebar, #manager-sidebar');
+    const overlay = document.querySelector('#student-sidebar-overlay, #manager-sidebar-overlay');
     const sidebarToggles = [...document.querySelectorAll('[data-sidebar-toggle]')];
 
     if (sidebar && overlay && sidebarToggles.length > 0) {

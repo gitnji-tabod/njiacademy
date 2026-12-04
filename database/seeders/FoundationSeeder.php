@@ -45,6 +45,7 @@ class FoundationSeeder extends Seeder
             'content.manage' => 'Manage learning content',
             'content.review' => 'Review learning content',
             'content.publish' => 'Publish learning content',
+            'products.manage' => 'Manage exam preparation products',
             'partnerships.manage' => 'Manage partnership programmes',
             'partnerships.enrol' => 'Manage partnership enrolments',
             'commerce.manage' => 'Manage products and orders',
@@ -77,7 +78,7 @@ class FoundationSeeder extends Seeder
                 'group' => 'content',
                 'permissions' => [
                     'academics.manage', 'courses.manage', 'content.manage',
-                    'content.review', 'content.publish',
+                    'content.review', 'content.publish', 'products.manage',
                 ],
             ],
             'partnership_manager' => [
@@ -153,7 +154,7 @@ class FoundationSeeder extends Seeder
             );
         }
 
-        foreach ([1 => 'HND Year 1', 2 => 'HND Year 2'] as $code => $name) {
+        foreach ([1 => 'HND Level 100', 2 => 'HND Level 200'] as $code => $name) {
             Level::updateOrCreate(
                 ['code' => $code],
                 ['name' => $name, 'sort_order' => $code],

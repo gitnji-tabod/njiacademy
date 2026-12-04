@@ -6,6 +6,7 @@ use App\Models\ContentAsset;
 use App\Models\Course;
 use App\Models\Institution;
 use App\Models\InstitutionApplication;
+use App\Models\User;
 use App\Policies\ContentAssetPolicy;
 use App\Policies\CoursePolicy;
 use App\Policies\InstitutionApplicationPolicy;
@@ -32,6 +33,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('manager-dashboard', fn (User $user): bool => $user->hasPlatformRole('content_manager'));
+        Gate::define('academics.manage', fn (User $user): bool => $user->hasPlatformPermission('academics.manage'));
+        Gate::define('courses.manage', fn (User $user): bool => $user->hasPlatformPermission('courses.manage'));
+        Gate::define('content.manage', fn (User $user): bool => $user->hasPlatformPermission('content.manage'));
+        Gate::define('content.review', fn (User $user): bool => $user->hasPlatformPermission('content.review'));
+        Gate::define('content.publish', fn (User $user): bool => $user->hasPlatformPermission('content.publish'));
+        Gate::define('products.manage', fn (User $user): bool => $user->hasPlatformPermission('products.manage'));
+
         Gate::policy(Institution::class, InstitutionPolicy::class);
         Gate::policy(InstitutionApplication::class, InstitutionApplicationPolicy::class);
         Gate::policy(Course::class, CoursePolicy::class);

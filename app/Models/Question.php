@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'lesson_quiz_id', 'created_by', 'question_type', 'prompt', 'position', 'points', 'status',
+    'lesson_quiz_id', 'created_by', 'question_type', 'prompt', 'explanation', 'position', 'points', 'status',
 ])]
 class Question extends Model
 {

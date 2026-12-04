@@ -7,9 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['course_module_id', 'code', 'title', 'summary', 'position', 'status'])]
+#[Fillable([
+    'course_module_id', 'code', 'title', 'summary', 'learning_objectives',
+    'estimated_duration_minutes', 'position', 'status',
+])]
 class Lesson extends Model
 {
+    protected function casts(): array
+    {
+        return ['estimated_duration_minutes' => 'integer'];
+    }
+
     public function courseModule(): BelongsTo
     {
         return $this->belongsTo(CourseModule::class);
@@ -23,6 +31,11 @@ class Lesson extends Model
     public function resources(): HasMany
     {
         return $this->hasMany(Resource::class)->orderBy('position');
+    }
+
+    public function links(): HasMany
+    {
+        return $this->hasMany(LessonLink::class)->orderBy('position');
     }
 
     public function quizzes(): HasMany

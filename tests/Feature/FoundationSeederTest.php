@@ -29,7 +29,7 @@ class FoundationSeederTest extends TestCase
         $this->assertDatabaseHas('products', ['key' => 'hnd_exam_prep']);
 
         self::assertSame(1, Role::query()->where('key', 'super_admin')->count());
-        self::assertSame(20, Permission::query()->count());
+        self::assertSame(21, Permission::query()->count());
         self::assertSame(6, Specialty::query()->count());
         self::assertSame(3, Product::query()->count());
         self::assertSame(0, User::query()->count());

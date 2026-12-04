@@ -33,7 +33,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('student.dashboard'));
+        $destination = $request->user()->hasPlatformRole('content_manager')
+            ? route('manager.dashboard')
+            : route('student.dashboard');
+
+        return redirect()->intended($destination);
     }
 
     public function destroy(Request $request): RedirectResponse

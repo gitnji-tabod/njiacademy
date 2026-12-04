@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'product_id', 'key', 'name', 'description', 'status', 'available_from', 'available_until',
+    'product_id', 'key', 'name', 'description', 'package_type', 'specialty_id',
+    'level_id', 'status', 'available_from', 'available_until',
 ])]
 class ProductPackage extends Model
 {
@@ -23,6 +24,16 @@ class ProductPackage extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function specialty(): BelongsTo
+    {
+        return $this->belongsTo(Specialty::class);
+    }
+
+    public function level(): BelongsTo
+    {
+        return $this->belongsTo(Level::class);
     }
 
     public function items(): HasMany
