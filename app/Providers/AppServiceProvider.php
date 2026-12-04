@@ -2,8 +2,17 @@
 
 namespace App\Providers;
 
+use App\Models\ContentAsset;
+use App\Models\Course;
+use App\Models\Institution;
+use App\Models\InstitutionApplication;
+use App\Policies\ContentAssetPolicy;
+use App\Policies\CoursePolicy;
+use App\Policies\InstitutionApplicationPolicy;
+use App\Policies\InstitutionPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -23,6 +32,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Institution::class, InstitutionPolicy::class);
+        Gate::policy(InstitutionApplication::class, InstitutionApplicationPolicy::class);
+        Gate::policy(Course::class, CoursePolicy::class);
+        Gate::policy(ContentAsset::class, ContentAssetPolicy::class);
+
         RateLimiter::for('login', function (Request $request): Limit {
             $email = $request->input('email');
             $key = Str::transliterate(

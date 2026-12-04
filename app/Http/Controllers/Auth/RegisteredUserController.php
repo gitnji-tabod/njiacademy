@@ -27,6 +27,7 @@ class RegisteredUserController extends Controller
         ]);
 
         $user = User::create($validated);
+        $user->forceFill(['activated_at' => now()])->save();
 
         Auth::login($user);
         $request->session()->regenerate();

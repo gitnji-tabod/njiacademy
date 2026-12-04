@@ -1,11 +1,48 @@
-<section id="courses" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20"><div class="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-nji-green">Explore our courses</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Find the right course for you</h2><p class="mt-3 max-w-2xl text-slate-600">Browse learning paths designed to help you understand concepts, practise your skills and keep progressing.</p></div><a href="#all-courses" class="inline-flex items-center gap-2 text-sm font-bold text-nji-green">Browse all courses <i data-lucide="arrow-right" class="h-4 w-4"></i></a></div>
-    <div class="mt-8 flex gap-2 overflow-x-auto border-b border-slate-200 pb-3 text-sm font-semibold"><button class="course-filter whitespace-nowrap rounded-full bg-nji-green px-5 py-2 text-white" data-filter="all">All courses</button><button class="course-filter whitespace-nowrap rounded-full px-5 py-2 text-slate-500 hover:bg-slate-100" data-filter="programming">Programming</button><button class="course-filter whitespace-nowrap rounded-full px-5 py-2 text-slate-500 hover:bg-slate-100" data-filter="web">Web development</button><button class="course-filter whitespace-nowrap rounded-full px-5 py-2 text-slate-500 hover:bg-slate-100" data-filter="foundations">Computer science</button></div>
-    <div id="all-courses" class="mt-9"><div class="mb-5"><h3 class="text-xl font-extrabold text-slate-900">Software Engineering</h3><p class="mt-1 text-sm text-slate-500">Build your foundation in computing and software development.</p></div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <article class="course-card overflow-hidden rounded-xl border border-slate-200 bg-white" data-category="programming"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=700&q=85" alt="Programming code" class="h-40 w-full object-cover"><div class="p-5"><span class="rounded-full bg-green-50 px-2.5 py-1 text-[10px] font-bold uppercase text-nji-green">Beginner</span><h4 class="mt-3 font-extrabold text-slate-900">Introduction to Programming</h4><p class="mt-2 text-xs leading-5 text-slate-500">Learn algorithms, problem-solving and programming fundamentals.</p><div class="mt-5 flex justify-between border-t border-slate-100 pt-4 text-xs text-slate-500"><span>12 lessons</span><span>Free access</span></div><a href="{{ route('register') }}" class="mt-4 block rounded-lg border border-nji-green py-2.5 text-center text-xs font-bold text-nji-green hover:bg-nji-green hover:text-white">View course</a></div></article>
-        <article class="course-card overflow-hidden rounded-xl border border-slate-200 bg-white" data-category="programming"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=85" alt="C programming code" class="h-40 w-full object-cover"><div class="p-5"><span class="rounded-full bg-green-50 px-2.5 py-1 text-[10px] font-bold uppercase text-nji-green">Beginner</span><h4 class="mt-3 font-extrabold text-slate-900">Algorithms and C Programming</h4><p class="mt-2 text-xs leading-5 text-slate-500">Understand algorithms, C syntax, control structures and functions.</p><div class="mt-5 flex justify-between border-t border-slate-100 pt-4 text-xs text-slate-500"><span>14 lessons</span><span>Free access</span></div><a href="{{ route('register') }}" class="mt-4 block rounded-lg border border-nji-green py-2.5 text-center text-xs font-bold text-nji-green hover:bg-nji-green hover:text-white">View course</a></div></article>
-        <article class="course-card overflow-hidden rounded-xl border border-slate-200 bg-white" data-category="web"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85" alt="Web development workspace" class="h-40 w-full object-cover"><div class="p-5"><span class="rounded-full bg-yellow-50 px-2.5 py-1 text-[10px] font-bold uppercase text-amber-700">Coming soon</span><h4 class="mt-3 font-extrabold text-slate-900">Web Development Fundamentals</h4><p class="mt-2 text-xs leading-5 text-slate-500">Explore HTML, CSS, JavaScript and the foundations of the web.</p><div class="mt-5 flex justify-between border-t border-slate-100 pt-4 text-xs text-slate-500"><span>Course pathway</span><span>Coming soon</span></div><a href="#contact" class="mt-4 block rounded-lg border border-slate-200 py-2.5 text-center text-xs font-bold text-slate-600 hover:border-nji-green hover:text-nji-green">Get notified</a></div></article>
-        <article class="course-card overflow-hidden rounded-xl border border-slate-200 bg-white" data-category="foundations"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85" alt="Computer hardware circuit board" class="h-40 w-full object-cover"><div class="p-5"><span class="rounded-full bg-yellow-50 px-2.5 py-1 text-[10px] font-bold uppercase text-amber-700">Coming soon</span><h4 class="mt-3 font-extrabold text-slate-900">Computer Systems</h4><p class="mt-2 text-xs leading-5 text-slate-500">Discover computer architecture, operating systems and core concepts.</p><div class="mt-5 flex justify-between border-t border-slate-100 pt-4 text-xs text-slate-500"><span>Course pathway</span><span>Coming soon</span></div><a href="#contact" class="mt-4 block rounded-lg border border-slate-200 py-2.5 text-center text-xs font-bold text-slate-600 hover:border-nji-green hover:text-nji-green">Get notified</a></div></article>
-      </div>
+<section id="specialties" class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
+  <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-700">HND specialty catalogue</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Explore your field of study.</h2>
+      <p class="mt-3 max-w-2xl leading-7 text-slate-600">Find a direction that matches your programme. Course availability can vary by specialty and learning pathway.</p>
     </div>
-  </section>
+    <a href="{{ route('register') }}" class="inline-flex items-center gap-2 text-sm font-bold text-blue-700 transition hover:text-blue-900">Explore learning paths <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+  </div>
+  <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="code-2" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Software Engineering</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Programming, algorithms, databases, and software development foundations.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-50 text-cyan-700"><i data-lucide="network" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Computer Networks</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Networking concepts, system administration, and digital infrastructure.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-violet-50 text-violet-700"><i data-lucide="calculator" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Accounting &amp; Finance</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Build confidence with accounting principles, financial practice, and analysis.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-amber-700"><i data-lucide="megaphone" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Marketing</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Understand customers, markets, communication, and business growth.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="briefcase-business" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Business Management</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Explore management, operations, entrepreneurship, and business practice.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+    <article class="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-rose-50 text-rose-700"><i data-lucide="users-round" class="h-6 w-6"></i></span>
+      <h3 class="mt-5 text-lg font-bold text-slate-900">Human Resource Management</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Learn the fundamentals of people management and organizational practice.</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Explore specialty <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></span>
+    </article>
+  </div>
+</section>
